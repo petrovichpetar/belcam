@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="sr" class="is-splashing" style="background:#1a1c1f;">
+<html lang="sr" class="is-splashing" style="background:#00172b;">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" id="meta-theme-color" content="#1a1c1f">
+    <meta name="theme-color" id="meta-theme-color" content="#00172b">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="BelCam">
@@ -32,9 +32,13 @@
             --safe-left: env(safe-area-inset-left, 0px);
             --safe-right: env(safe-area-inset-right, 0px);
             --header-h: 48px;
-            --accent: #f59e0b;
-            --accent-dark: #d97706;
-            --ios-flip-bg: #1a1c1f;
+            --accent: #b4ff00;
+            --accent-dark: #93d600;
+            --yettel-navy: #002340;
+            --yettel-navy-deep: #00172b;
+            --yettel-navy-mid: #002f54;
+            --yettel-navy-light: #003b66;
+            --ios-flip-bg: #00172b;
             --flip-duration: 0.78s;
             --flip-half: 0.39s;
             --flip-ease: cubic-bezier(0.28, 0.22, 0.72, 0.78);
@@ -58,8 +62,8 @@
             font-family: var(--app-font);
             font-size: 14px;
             -webkit-font-smoothing: antialiased;
-            background: #1a1c1f;
-            color: #262626;
+            background: var(--yettel-navy-deep);
+            color: var(--yettel-navy);
             overflow: hidden;
             overscroll-behavior: none;
             user-select: none;
@@ -82,7 +86,7 @@
             right: -20px;
             bottom: -60px;
             z-index: 9999;
-            background: linear-gradient(180deg, #323539 0%, #1a1c1f 100%);
+            background: linear-gradient(180deg, var(--yettel-navy-mid) 0%, var(--yettel-navy-deep) 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -120,29 +124,25 @@
             width: 96px;
             height: 96px;
             border-radius: 22px;
-            background: linear-gradient(180deg, #4b5058 0%, #26292e 100%);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: var(--yettel-navy);
+            border: 1.5px solid rgba(180, 255, 0, 0.35);
+            box-shadow: 0 14px 30px rgba(0, 12, 24, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
         }
-        .splash-rec-dot {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 13px;
-            height: 13px;
-            border-radius: 50%;
-            background: #ef4444;
-            border: 2px solid #26292e;
-            box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+        .splash-icon-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
         .splash-title {
             font-size: 32px;
             font-weight: 800;
             letter-spacing: -0.6px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+            text-shadow: 0 2px 6px rgba(0, 12, 24, 0.65);
             line-height: 1;
         }
         .splash-title .bel { color: #ffffff; }
@@ -151,7 +151,7 @@
         .splash-subtitle {
             font-size: 12.5px;
             font-weight: 500;
-            color: #9ca3af;
+            color: #93b4d1;
             letter-spacing: 0.3px;
         }
 
@@ -159,7 +159,7 @@
             margin-top: 10px;
             width: 24px;
             height: 24px;
-            border: 2.5px solid rgba(245, 158, 11, 0.22);
+            border: 2.5px solid rgba(180, 255, 0, 0.22);
             border-top-color: var(--accent);
             border-radius: 50%;
             animation: splashSpin 0.95s linear infinite;
@@ -174,8 +174,8 @@
             top: 0; left: 0; right: 0;
             height: calc(var(--header-h) + var(--safe-top));
             padding: var(--safe-top) calc(10px + var(--safe-right)) 0 calc(10px + var(--safe-left));
-            background: linear-gradient(180deg, #5c626a 0%, #3d4248 100%);
-            border-bottom: 1px solid #1e2024;
+            background: linear-gradient(180deg, var(--yettel-navy-mid) 0%, var(--yettel-navy) 100%);
+            border-bottom: 1px solid #001222;
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
@@ -184,7 +184,7 @@
             -webkit-transform: translate3d(0, 0, 0);
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.38);
+            box-shadow: 0 2px 6px rgba(0, 12, 24, 0.45);
             transition: height 0.38s var(--glide-ease), padding 0.38s var(--glide-ease);
         }
 
@@ -201,10 +201,10 @@
             height: 32px;
             min-width: 38px;
             padding: 0 10px;
-            background: linear-gradient(180deg, #4f545c 0%, #31353b 100%);
-            border: 1px solid #202327;
+            background: linear-gradient(180deg, var(--yettel-navy-light) 0%, var(--yettel-navy) 100%);
+            border: 1px solid #001426;
             border-radius: 6px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 1px 2px rgba(0,0,0,0.35);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 1px 2px rgba(0,0,0,0.35);
             color: #fff;
             font-size: 13px;
             font-weight: 600;
@@ -217,13 +217,13 @@
         }
         .nav-btn:active {
             transform: scale(0.96);
-            background: #25282c;
+            background: var(--yettel-navy-deep);
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.55);
         }
         .nav-btn.active-tab {
             border-color: var(--accent);
-            background: linear-gradient(180deg, #3c4047 0%, #26292e 100%);
-            box-shadow: inset 0 1px 4px rgba(0,0,0,0.65), 0 0 0 1px rgba(245, 158, 11, 0.25);
+            background: linear-gradient(180deg, var(--yettel-navy-mid) 0%, var(--yettel-navy-deep) 100%);
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.65), 0 0 0 1px rgba(180, 255, 0, 0.28);
         }
         .nav-btn.is-hidden-slot {
             opacity: 0;
@@ -254,7 +254,7 @@
         .brand-logo {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             font-size: 19px;
             font-weight: 800;
             letter-spacing: -0.4px;
@@ -267,6 +267,16 @@
             transform: scale(0.97);
             opacity: 0.88;
         }
+        .brand-app-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid rgba(180, 255, 0, 0.35);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+            flex-shrink: 0;
+        }
         .brand-logo .bel { color: #ffffff; }
         .brand-logo .cam { color: var(--accent); }
 
@@ -274,7 +284,7 @@
             width: 19px;
             height: 19px;
             border-radius: 50%;
-            background: rgba(245, 158, 11, 0.15);
+            background: rgba(180, 255, 0, 0.14);
             border: 1.5px solid var(--accent);
             color: var(--accent);
             font-weight: 700;
@@ -291,7 +301,7 @@
         .info-badge-btn:active {
             transform: scale(0.92);
             background: var(--accent);
-            color: #1f2937;
+            color: var(--yettel-navy);
         }
 
         /* --- GLAVNI 3D FLIP STAGE (MIRNA, KONSTANTNA BRZINA KROZ CEO SISTEM) --- */
@@ -302,7 +312,7 @@
             right: 0;
             bottom: 0;
             z-index: 1;
-            background: #1a1c1f;
+            background: var(--yettel-navy-deep);
             overflow: hidden;
             perspective: 1200px;
             -webkit-perspective: 1200px;
@@ -329,7 +339,7 @@
         }
 
         #flip-stage.is-animating {
-            background: #1a1c1f;
+            background: var(--yettel-navy-deep);
         }
 
         .view {
@@ -359,7 +369,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: #0d1117;
+            background: #00101f;
             pointer-events: none;
             z-index: 900;
             opacity: 0;
@@ -402,7 +412,7 @@
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             contain: paint;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 18px 40px rgba(0, 12, 24, 0.65);
         }
 
         .view.flip-out-from-right::after,
@@ -594,7 +604,7 @@
 
         /* --- LISTA KAMERA --- */
         #list-view, #fav-view {
-            background: #ffffff;
+            background: #f4f8fb;
             padding-bottom: 0;
         }
 
@@ -602,13 +612,13 @@
             position: sticky;
             top: 0;
             z-index: 500;
-            background: #d5d9df;
+            background: #dce6ef;
             padding: 7px 10px;
-            border-bottom: 1px solid #aeb4bd;
+            border-bottom: 1px solid #b5c6d6;
             display: flex;
             gap: 6px;
             align-items: center;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            box-shadow: 0 1px 3px rgba(0, 35, 64, 0.08);
             transition: opacity 0.34s var(--glide-ease), transform 0.34s var(--glide-ease);
         }
         .search-input-box {
@@ -622,23 +632,23 @@
             width: 100%;
             height: 31px;
             border-radius: 16px;
-            border: 1px solid #9ca3af;
+            border: 1px solid #9ab0c4;
             padding: 0 28px 0 12px;
             font-size: 13px;
             font-weight: 500;
             outline: none;
             background: #ffffff;
-            color: #1f2937;
-            box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+            color: var(--yettel-navy);
+            box-shadow: inset 0 1px 2px rgba(0, 35, 64, 0.08);
             transition: border-color 0.24s var(--glide-ease), box-shadow 0.24s var(--glide-ease);
         }
         .search-input-box input::placeholder {
-            color: #9ca3af;
+            color: #6c8399;
             font-weight: 400;
         }
         .search-input-box input:focus {
-            border-color: var(--accent-dark);
-            box-shadow: inset 0 1px 2px rgba(0,0,0,0.08), 0 0 0 2px rgba(245, 158, 11, 0.25);
+            border-color: var(--yettel-navy);
+            box-shadow: inset 0 1px 2px rgba(0, 35, 64, 0.08), 0 0 0 2px rgba(180, 255, 0, 0.55);
         }
         .clear-search-btn {
             position: absolute;
@@ -649,7 +659,7 @@
             height: 19px;
             border-radius: 50%;
             border: none;
-            background: #9ca3af;
+            background: #7c93a8;
             color: #ffffff;
             display: none;
             align-items: center;
@@ -660,7 +670,7 @@
             transition: background 0.22s var(--glide-ease), transform 0.22s var(--glide-ease);
         }
         .clear-search-btn:active {
-            background: #6b7280;
+            background: var(--yettel-navy);
             transform: translateY(-50%) scale(0.92);
         }
 
@@ -668,9 +678,9 @@
             height: 31px;
             padding: 0 10px;
             border-radius: 16px;
-            border: 1px solid #9ca3af;
-            background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
-            color: #374151;
+            border: 1px solid #9ab0c4;
+            background: linear-gradient(180deg, #ffffff 0%, #e6eef5 100%);
+            color: var(--yettel-navy);
             font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
@@ -679,39 +689,39 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+            box-shadow: 0 1px 2px rgba(0, 35, 64, 0.08);
             transition: transform 0.22s var(--glide-ease), background 0.26s var(--glide-ease), color 0.26s var(--glide-ease), border-color 0.26s var(--glide-ease);
         }
         .tool-pill-btn:active {
             transform: scale(0.96);
-            background: #d1d5db;
+            background: #d2e0ec;
         }
         .tool-pill-btn.active-filter {
-            background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-            color: #ffffff;
-            border-color: #047857;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--yettel-navy);
+            border-color: #7ab300;
         }
         .pill-dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #10b981;
+            background: #65a30d;
             display: inline-block;
             transition: background 0.26s var(--glide-ease);
         }
         .tool-pill-btn.active-filter .pill-dot {
-            background: #ffffff;
+            background: var(--yettel-navy);
         }
 
         .section-subheader {
-            background: #f3f4f6;
+            background: #e9f0f6;
             padding: 6px 14px;
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #6b7280;
-            border-bottom: 1px solid #d9d9d9;
+            color: #49657f;
+            border-bottom: 1px solid #cbd8e4;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -723,20 +733,20 @@
             align-items: center;
             justify-content: space-between;
             padding: 11px 14px;
-            border-bottom: 1px solid #e2e4e8;
+            border-bottom: 1px solid #dce5ee;
             font-size: 14.5px;
             font-weight: 500;
-            color: #1f2937;
+            color: var(--yettel-navy);
             cursor: pointer;
             transition: background 0.24s var(--glide-ease), transform 0.24s var(--glide-ease);
         }
         .cam-row:last-child {
             border-bottom: none;
         }
-        .cam-row:nth-child(odd) { background: #f3f4f6; }
+        .cam-row:nth-child(odd) { background: #f2f7fb; }
         .cam-row:nth-child(even) { background: #ffffff; }
         .cam-row:active {
-            background: #fef3c7;
+            background: rgba(180, 255, 0, 0.24);
             transform: scale(0.992);
         }
 
@@ -753,7 +763,7 @@
             text-overflow: ellipsis;
         }
         .row-star {
-            color: var(--accent);
+            color: #7ab300;
             font-size: 13px;
             flex-shrink: 0;
             display: inline-flex;
@@ -767,17 +777,17 @@
             border-radius: 50%;
             display: inline-block;
             flex-shrink: 0;
-            background: #9ca3af;
-            box-shadow: 0 0 0 1.5px rgba(0,0,0,0.06);
+            background: #8aa0b5;
+            box-shadow: 0 0 0 1.5px rgba(0, 35, 64, 0.08);
             transition: background 0.32s var(--glide-ease), box-shadow 0.32s var(--glide-ease);
         }
         .status-dot.checking {
-            background: #9ca3af;
+            background: #8aa0b5;
             animation: pulseDot 1.4s ease-in-out infinite;
         }
         .status-dot.online {
-            background: #10b981;
-            box-shadow: 0 0 5px rgba(16, 185, 129, 0.75);
+            background: #84cc16;
+            box-shadow: 0 0 6px rgba(180, 255, 0, 0.85);
         }
         .status-dot.offline {
             background: #ef4444;
@@ -792,9 +802,9 @@
             width: 24px;
             height: 24px;
             border-radius: 50%;
-            background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 100%);
-            border: 1px solid #bcbcbc;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+            background: var(--yettel-navy);
+            border: 1px solid #001629;
+            box-shadow: 0 1px 2px rgba(0, 35, 64, 0.18);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -815,7 +825,7 @@
         .empty-fav {
             padding: 46px 22px;
             text-align: center;
-            color: #6b7280;
+            color: #49657f;
             font-size: 13.5px;
             line-height: 1.55;
         }
@@ -823,12 +833,12 @@
             font-size: 30px;
             display: block;
             margin-bottom: 8px;
-            opacity: 0.55;
+            opacity: 0.65;
         }
 
         /* --- MAPA --- */
         #map-view {
-            background: #e5e7eb;
+            background: #e3ecf3;
             padding: 0;
             overflow: hidden;
         }
@@ -839,7 +849,7 @@
         }
         .leaflet-control-zoom {
             border: none !important;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
+            box-shadow: 0 4px 14px rgba(0, 35, 64, 0.24) !important;
             border-radius: 10px !important;
             overflow: hidden;
             margin-top: 12px !important;
@@ -847,8 +857,8 @@
         }
         .leaflet-control-zoom a {
             background: rgba(255, 255, 255, 0.95) !important;
-            color: #1f2937 !important;
-            border-bottom: 1px solid #e5e7eb !important;
+            color: var(--yettel-navy) !important;
+            border-bottom: 1px solid #dce5ee !important;
             width: 34px !important;
             height: 34px !important;
             line-height: 34px !important;
@@ -857,7 +867,7 @@
             transition: background 0.22s var(--glide-ease);
         }
         .leaflet-control-zoom a:active {
-            background: #f3f4f6 !important;
+            background: #e9f0f6 !important;
         }
         .leaflet-control-attribution {
             background: rgba(255, 255, 255, 0.72) !important;
@@ -882,9 +892,9 @@
             border-radius: 10px;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(6px);
-            border: 1px solid rgba(0, 0, 0, 0.12);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-            color: #1f2937;
+            border: 1px solid rgba(0, 35, 64, 0.16);
+            box-shadow: 0 4px 14px rgba(0, 35, 64, 0.2);
+            color: var(--yettel-navy);
             font-size: 12px;
             font-weight: 700;
             display: inline-flex;
@@ -896,12 +906,12 @@
         }
         .map-fab-btn:active {
             transform: scale(0.95);
-            background: #f3f4f6;
+            background: #e9f0f6;
         }
         .map-fab-btn.dark-active {
-            background: rgba(31, 34, 39, 0.94);
-            color: #f9fafb;
-            border-color: rgba(245, 158, 11, 0.45);
+            background: rgba(0, 35, 64, 0.95);
+            color: var(--accent);
+            border-color: rgba(180, 255, 0, 0.5);
         }
 
         .belcam-pin-wrap {
@@ -915,17 +925,20 @@
             height: 30px;
             border-radius: 50% 50% 50% 4px;
             transform: translate3d(0, 0, 0) rotate(-45deg);
-            background: #262a30;
-            border: 2px solid #f59e0b;
+            background: var(--yettel-navy);
+            border: 2px solid var(--accent);
             display: flex;
             align-items: center;
             justify-content: center;
             transition: transform 0.24s var(--glide-ease);
         }
-        .belcam-pin svg {
+        .belcam-pin-img {
             transform: rotate(45deg);
-            width: 15px;
-            height: 15px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
         }
         .belcam-pin-status {
             position: absolute;
@@ -935,27 +948,27 @@
             height: 9px;
             border-radius: 50%;
             border: 1.5px solid #ffffff;
-            background: #9ca3af;
+            background: #8aa0b5;
             transform: rotate(45deg);
             transition: background 0.32s var(--glide-ease);
         }
-        .belcam-pin-status.online { background: #10b981; }
+        .belcam-pin-status.online { background: var(--accent); }
         .belcam-pin-status.offline { background: #ef4444; }
-        .belcam-pin-status.checking { background: #9ca3af; }
+        .belcam-pin-status.checking { background: #8aa0b5; }
 
         .leaflet-popup-content-wrapper {
-            background: rgba(28, 30, 35, 0.96);
+            background: rgba(0, 35, 64, 0.96);
             backdrop-filter: blur(8px);
             color: #fff;
             border-radius: 12px;
-            border: 1px solid rgba(245, 158, 11, 0.35);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(180, 255, 0, 0.42);
+            box-shadow: 0 10px 24px rgba(0, 12, 24, 0.5);
             padding: 0;
         }
-        .leaflet-popup-tip { background: rgba(28, 30, 35, 0.96); }
+        .leaflet-popup-tip { background: rgba(0, 35, 64, 0.96); }
         .leaflet-popup-content { margin: 10px 12px; min-width: 175px; }
         .leaflet-popup-close-button {
-            color: #9ca3af !important;
+            color: #93b4d1 !important;
             top: 6px !important;
             right: 7px !important;
             font-size: 16px !important;
@@ -986,8 +999,8 @@
             padding: 0 10px;
             border-radius: 7px;
             border: none;
-            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-            color: #111827;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--yettel-navy);
             font-size: 12px;
             font-weight: 800;
             display: inline-flex;
@@ -995,7 +1008,7 @@
             justify-content: center;
             gap: 5px;
             cursor: pointer;
-            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+            box-shadow: 0 2px 6px rgba(180, 255, 0, 0.32);
             transition: transform 0.2s var(--glide-ease);
         }
         .map-callout-play:active {
@@ -1005,9 +1018,9 @@
             width: 30px;
             height: 30px;
             border-radius: 7px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             background: rgba(255, 255, 255, 0.08);
-            color: #9ca3af;
+            color: #93b4d1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1019,14 +1032,14 @@
             transform: scale(0.94);
         }
         .map-callout-fav.is-fav {
-            color: #f59e0b;
-            border-color: rgba(245, 158, 11, 0.45);
-            background: rgba(245, 158, 11, 0.14);
+            color: var(--accent);
+            border-color: rgba(180, 255, 0, 0.5);
+            background: rgba(180, 255, 0, 0.14);
         }
 
         /* --- PRIKAZ KAMERE (PLAYER VIEW) --- */
         #player-view {
-            background: linear-gradient(180deg, #323539 0%, #1a1c1f 100%);
+            background: linear-gradient(180deg, var(--yettel-navy-mid) 0%, var(--yettel-navy-deep) 100%);
             color: #ffffff;
             padding: 12px 14px calc(24px + var(--safe-bottom)) 14px;
             display: flex;
@@ -1049,8 +1062,8 @@
             width: 36px;
             height: 36px;
             border-radius: 7px;
-            background: linear-gradient(180deg, #4f545c 0%, #2f3338 100%);
-            border: 1px solid #181a1d;
+            background: linear-gradient(180deg, var(--yettel-navy-light) 0%, var(--yettel-navy) 100%);
+            border: 1px solid #001426;
             color: var(--accent);
             display: flex;
             align-items: center;
@@ -1063,7 +1076,7 @@
         }
         .step-cam-btn:active {
             transform: scale(0.95);
-            background: #23262a;
+            background: var(--yettel-navy-deep);
         }
 
         .player-title-center {
@@ -1100,7 +1113,7 @@
         #player-cam-index {
             font-size: 11px;
             font-weight: 500;
-            color: #9ca3af;
+            color: #93b4d1;
             margin-top: 2px;
         }
 
@@ -1136,10 +1149,10 @@
         .video-frame {
             width: 100%;
             max-width: 640px;
-            background: #090a0c;
-            border: 3px solid #ffffff;
+            background: #000c17;
+            border: 3px solid var(--accent);
             border-radius: 6px;
-            box-shadow: 0 8px 22px rgba(0,0,0,0.65);
+            box-shadow: 0 8px 22px rgba(0, 12, 24, 0.7);
             aspect-ratio: 16 / 11;
             display: flex;
             align-items: center;
@@ -1208,7 +1221,7 @@
             position: absolute;
             inset: 0;
             z-index: 2;
-            background: linear-gradient(110deg, #111317 25%, #232730 45%, #111317 65%);
+            background: linear-gradient(110deg, #001526 25%, #002c4d 45%, #001526 65%);
             background-size: 200% 100%;
             animation: videoShimmer 1.5s linear infinite;
             pointer-events: none;
@@ -1221,14 +1234,14 @@
         #stream-status {
             position: absolute;
             z-index: 3;
-            color: #f3f4f6;
+            color: #f3f7fa;
             font-size: 12.5px;
             font-weight: 600;
             text-align: center;
             padding: 9px 14px;
-            background: rgba(15, 17, 21, 0.78);
+            background: rgba(0, 23, 43, 0.82);
             backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(180, 255, 0, 0.22);
             border-radius: 8px;
             max-width: 85%;
             pointer-events: none;
@@ -1246,9 +1259,9 @@
             gap: 6px;
             padding: 4px 9px;
             border-radius: 6px;
-            background: rgba(15, 17, 21, 0.72);
+            background: rgba(0, 23, 43, 0.78);
             backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(180, 255, 0, 0.35);
             color: #ffffff;
             font-size: 10.5px;
             font-weight: 800;
@@ -1271,8 +1284,8 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #10b981;
-            box-shadow: 0 0 8px #10b981;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
             animation: livePulse 1.5s ease-in-out infinite;
         }
         @keyframes livePulse {
@@ -1289,11 +1302,11 @@
             height: 32px;
             padding: 0 10px;
             border-radius: 8px;
-            background: linear-gradient(180deg, rgba(61, 66, 72, 0.86) 0%, rgba(28, 31, 36, 0.9) 100%);
+            background: linear-gradient(180deg, rgba(0, 47, 84, 0.88) 0%, rgba(0, 23, 43, 0.92) 100%);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(245, 158, 11, 0.42);
-            color: #f59e0b;
+            border: 1px solid rgba(180, 255, 0, 0.48);
+            color: var(--accent);
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.2px;
@@ -1306,7 +1319,7 @@
             transition: transform 0.2s var(--glide-ease), background 0.24s var(--glide-ease), border-color 0.24s var(--glide-ease), color 0.24s var(--glide-ease);
         }
         .fullscreen-toggle-btn span {
-            color: #f3f4f6;
+            color: #f3f7fa;
             transition: color 0.24s var(--glide-ease);
         }
         .video-frame.is-fullscreen .fullscreen-toggle-btn {
@@ -1319,12 +1332,12 @@
         }
         .fullscreen-toggle-btn:active {
             transform: scale(0.95);
-            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-            border-color: #f59e0b;
-            color: #111827;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-color: var(--accent);
+            color: var(--yettel-navy);
         }
         .fullscreen-toggle-btn:active span {
-            color: #111827;
+            color: var(--yettel-navy);
         }
 
         /* DONJA KONTROLNA TRAKA U PLEJERU */
@@ -1341,8 +1354,8 @@
             height: 40px;
             padding: 0 13px;
             border-radius: 7px;
-            background: linear-gradient(180deg, #4f545c 0%, #2f3338 100%);
-            border: 1px solid #181a1d;
+            background: linear-gradient(180deg, var(--yettel-navy-light) 0%, var(--yettel-navy) 100%);
+            border: 1px solid #001426;
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 1px 3px rgba(0,0,0,0.35);
             color: #fff;
             font-size: 13px;
@@ -1356,7 +1369,7 @@
         }
         .refresh-stream-btn:active {
             transform: scale(0.96);
-            background: #23262a;
+            background: var(--yettel-navy-deep);
         }
         .refresh-stream-btn.spinning svg { animation: spinOnce 0.72s var(--glide-ease); }
         @keyframes spinOnce {
@@ -1373,7 +1386,7 @@
             font-style: italic;
             font-size: 12px;
             font-weight: 400;
-            color: #d1d5db;
+            color: #c2d6e8;
             text-align: right;
             line-height: 1.3;
             transition: color 0.26s var(--glide-ease);
@@ -1383,13 +1396,13 @@
             height: 40px;
             padding: 0;
             border-radius: 7px;
-            background: linear-gradient(180deg, #42474f 0%, #282b30 100%);
-            border: 1px solid #181a1d;
+            background: linear-gradient(180deg, var(--yettel-navy-mid) 0%, var(--yettel-navy-deep) 100%);
+            border: 1px solid #001426;
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 1px 3px rgba(0,0,0,0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #181a1d;
+            color: #4f6d8a;
             cursor: pointer;
             flex-shrink: 0;
             transition: transform 0.22s var(--glide-ease), color 0.26s var(--glide-ease), filter 0.26s var(--glide-ease);
@@ -1406,7 +1419,7 @@
         #player-fav-btn:active { transform: scale(0.94); }
         #player-fav-btn.is-fav {
             color: var(--accent);
-            filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.55));
+            filter: drop-shadow(0 0 6px rgba(180, 255, 0, 0.6));
         }
 
         /* --- TOAST OBAVEŠTENJE --- */
@@ -1415,14 +1428,14 @@
             bottom: calc(20px + var(--safe-bottom));
             left: 50%;
             transform: translateX(-50%) translateY(16px);
-            background: rgba(24, 26, 30, 0.95);
-            color: #f9fafb;
-            border: 1px solid rgba(245, 158, 11, 0.45);
+            background: rgba(0, 23, 43, 0.96);
+            color: #f3f7fa;
+            border: 1px solid rgba(180, 255, 0, 0.55);
             padding: 8px 16px;
             border-radius: 20px;
             font-size: 12.5px;
             font-weight: 600;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+            box-shadow: 0 6px 18px rgba(0, 12, 24, 0.55);
             z-index: 2500;
             opacity: 0;
             pointer-events: none;
@@ -1449,7 +1462,7 @@
             pointer-events: none;
             position: fixed;
             inset: 0;
-            background: rgba(24, 29, 36, 0.74);
+            background: rgba(0, 18, 34, 0.76);
             z-index: 2000;
             align-items: center;
             justify-content: center;
@@ -1466,11 +1479,11 @@
         .info-card {
             width: 100%;
             max-width: 310px;
-            background: linear-gradient(180deg, #43484f 0%, #2b2e33 100%);
-            border: 1px solid #5c626a;
+            background: linear-gradient(180deg, var(--yettel-navy-mid) 0%, var(--yettel-navy) 100%);
+            border: 1px solid rgba(180, 255, 0, 0.35);
             border-radius: 11px;
-            box-shadow: 0 20px 44px rgba(0,0,0,0.7);
-            color: #f3f4f6;
+            box-shadow: 0 20px 44px rgba(0, 10, 20, 0.75);
+            color: #f3f7fa;
             overflow: hidden;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
@@ -1486,8 +1499,8 @@
         }
         .info-card-header {
             padding: 12px 15px;
-            background: rgba(0,0,0,0.25);
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(0, 18, 34, 0.35);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -1501,7 +1514,7 @@
         .info-close-x {
             background: none;
             border: none;
-            color: #9ca3af;
+            color: #93b4d1;
             font-size: 20px;
             line-height: 1;
             cursor: pointer;
@@ -1520,10 +1533,10 @@
             display: flex;
             justify-content: space-between;
             padding: 7px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
         .info-row:last-child { border-bottom: none; }
-        .info-key { color: #9ca3af; font-weight: 500; }
+        .info-key { color: #93b4d1; font-weight: 500; }
         .info-val { font-weight: 700; color: #ffffff; }
         .info-card-footer {
             padding: 6px 15px 13px 15px;
@@ -1533,9 +1546,9 @@
             width: 100%;
             height: 34px;
             border-radius: 7px;
-            border: 1px solid #b45309;
-            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-            color: #111827;
+            border: 1px solid #7ab300;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--yettel-navy);
             font-weight: 700;
             font-size: 13.5px;
             cursor: pointer;
@@ -1557,6 +1570,10 @@
             }
             .brand-logo {
                 font-size: 17px;
+            }
+            .brand-app-icon {
+                width: 21px;
+                height: 21px;
             }
             .search-wrap {
                 padding: 5px calc(10px + var(--safe-right)) 5px calc(10px + var(--safe-left));
@@ -1625,17 +1642,13 @@
         }
     </style>
 </head>
-<body class="is-splashing" style="background:#1a1c1f;">
+<body class="is-splashing" style="background:#00172b;">
 
     <!-- SPLASH SCREEN -->
     <div id="splash-screen">
         <div class="splash-center">
             <div class="splash-icon-box">
-                <span class="splash-rec-dot"></span>
-                <svg width="68" height="48" viewBox="0 0 32 22" fill="none">
-                    <polygon points="7,6 1,2 1,20 7,16" fill="#f59e0b"/>
-                    <rect x="8" y="3" width="22" height="16" rx="3" fill="#f3f4f6"/>
-                </svg>
+                <img src="./apple-touch-icon.png" alt="BelCam">
             </div>
             <div class="splash-title">
                 <span class="bel">Bel</span><span class="cam">Cam</span>
@@ -1649,7 +1662,7 @@
     <header id="top-bar">
         <div class="top-left-slot">
             <button id="left-btn" class="nav-btn" onclick="handleLeftBtn()" title="Mapa / Lista">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b4ff00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                 </svg>
@@ -1658,10 +1671,7 @@
 
         <div class="brand-wrap">
             <div class="brand-logo" onclick="showView('list', true)">
-                <svg width="24" height="17" viewBox="0 0 32 22" fill="none">
-                    <polygon points="7,6 1,2 1,20 7,16" fill="#d97706"/>
-                    <rect x="8" y="3" width="22" height="16" rx="3" fill="#e5e7eb"/>
-                </svg>
+                <img class="brand-app-icon" src="./icon-192.png" alt="BelCam ikonica">
                 <div><span class="bel">Bel</span><span class="cam">Cam</span></div>
             </div>
             <button class="info-badge-btn" onclick="openInfoModal()" title="Informacije o aplikaciji" aria-label="Informacije o aplikaciji">i</button>
@@ -1669,7 +1679,7 @@
 
         <div class="top-right-slot">
             <button id="right-btn" class="nav-btn" onclick="toggleFavView()" title="Omiljene kamere">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" stroke-linejoin="round">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="#b4ff00" stroke="#b4ff00" stroke-width="1.5" stroke-linejoin="round">
                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                 </svg>
             </button>
@@ -1705,7 +1715,7 @@
     <section id="map-view" class="view">
         <div class="map-floating-controls">
             <button id="map-style-btn" class="map-fab-btn" onclick="toggleMapStyle()" title="Prebaci između mape i satelitskog prikaza">
-                <svg id="map-style-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <svg id="map-style-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#002340" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
                     <line x1="2" y1="12" x2="22" y2="12"></line>
                     <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
@@ -1713,7 +1723,7 @@
                 <span id="map-style-label">Satelit</span>
             </button>
             <button class="map-fab-btn" onclick="centerMapBelgrade()" title="Centriraj na Beograd">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#002340" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                 </svg>
                 <span>Beograd</span>
@@ -1764,7 +1774,7 @@
 
         <div class="player-bottom-controls">
             <button id="refresh-btn" class="refresh-stream-btn" onclick="refreshCurrentCamera()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b4ff00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="23 4 23 10 17 10"></polyline>
                     <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
                 </svg>
@@ -1805,19 +1815,19 @@
                 </div>
                 <div class="info-row">
                     <span class="info-key">Verzija aplikacije:</span>
-                    <span class="info-val" id="info-app-version">1.2.7</span>
+                    <span class="info-val" id="info-app-version">1.2.8</span>
                 </div>
                 <div class="info-row">
                     <span class="info-key">Lista kamera:</span>
                     <span class="info-val" id="info-list-source">Lokalna (43)</span>
                 </div>
-                <div id="update-box" style="display:none;margin-top:10px;padding:9px;border-radius:7px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);text-align:center;">
-                    <div id="update-msg" style="font-size:12px;color:#fde68a;margin-bottom:7px;font-weight:600;"></div>
-                    <button id="update-apply-btn" type="button" onclick="applyAppUpdate()" style="display:inline-block;padding:7px 14px;background:#f59e0b;color:#111827;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">Ažuriraj aplikaciju sada</button>
+                <div id="update-box" style="display:none;margin-top:10px;padding:9px;border-radius:7px;background:rgba(180,255,0,0.14);border:1px solid rgba(180,255,0,0.45);text-align:center;">
+                    <div id="update-msg" style="font-size:12px;color:#e7ffc2;margin-bottom:7px;font-weight:600;"></div>
+                    <button id="update-apply-btn" type="button" onclick="applyAppUpdate()" style="display:inline-block;padding:7px 14px;background:#b4ff00;color:#002340;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">Ažuriraj aplikaciju sada</button>
                 </div>
             </div>
             <div class="info-card-footer" style="display:flex;gap:8px;">
-                <button class="info-ok-btn" style="background:linear-gradient(180deg,#4f545c 0%,#31353b 100%);border-color:#202327;color:#fff;" onclick="syncRemoteConfig(true)">Proveri ažuriranja</button>
+                <button class="info-ok-btn" style="background:linear-gradient(180deg,#003b66 0%,#002340 100%);border-color:#001426;color:#fff;" onclick="syncRemoteConfig(true)">Proveri ažuriranja</button>
                 <button class="info-ok-btn" onclick="closeInfoModal()">U redu</button>
             </div>
         </div>
@@ -1828,7 +1838,7 @@
         window.history.replaceState({}, '', window.location.pathname);
     }
 
-    const APP_VERSION = "1.2.7";
+    const APP_VERSION = "1.2.8";
     const REMOTE_CONFIG_URL = "./cameras.json";
 
     const DEFAULT_CAMERAS = [
@@ -1901,8 +1911,8 @@
     let wakeLock = null;
     let toastTimer = null;
 
-    const iconPin = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
-    const iconList = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>`;
+    const iconPin = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b4ff00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
+    const iconList = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b4ff00" stroke-width="2.5" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>`;
 
     // --- SPLASH SCREEN SAKRIVANJE ---
     function hideSplashScreen() {
@@ -1910,7 +1920,7 @@
         document.documentElement.classList.remove('is-splashing');
         document.body.classList.remove('is-splashing');
         const metaTheme = document.getElementById('meta-theme-color');
-        if (metaTheme) metaTheme.setAttribute('content', '#3d4248');
+        if (metaTheme) metaTheme.setAttribute('content', '#002340');
         if (splash && !splash.classList.contains('hidden')) {
             splash.classList.add('hidden');
             setTimeout(() => {
@@ -2366,10 +2376,7 @@
             className: 'belcam-pin-wrap',
             html: `
                 <div class="belcam-pin">
-                    <svg viewBox="0 0 32 22" fill="none">
-                        <polygon points="7,6 1,2 1,20 7,16" fill="#f59e0b"/>
-                        <rect x="8" y="3" width="22" height="16" rx="3" fill="#ffffff"/>
-                    </svg>
+                    <img class="belcam-pin-img" src="./icon-192-maskable.png" alt="">
                     <span class="belcam-pin-status ${cam.status}" data-cam-id="${cam.id}"></span>
                 </div>
             `,
@@ -2467,7 +2474,7 @@
         } else {
             if (map.hasLayer(mapLabelsLayer)) map.removeLayer(mapLabelsLayer);
         }
-        document.getElementById('map-view').style.background = mapIsSatellite ? '#111827' : '#e5e7eb';
+        document.getElementById('map-view').style.background = mapIsSatellite ? '#00172b' : '#e3ecf3';
         syncSurfaceTheme('map');
 
         const btn = document.getElementById('map-style-btn');
@@ -2801,7 +2808,7 @@
             status.innerHTML = `
                 <div>Strim trenutno nije dostupan</div>
                 ${reason ? `<div style="font-size:11px;color:#fca5a5;margin-top:4px;">${reason}</div>` : ''}
-                <a href="${cam.url}" target="_blank" rel="noreferrer" style="display:inline-block;margin-top:8px;padding:5px 10px;background:#f59e0b;color:#111827;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Otvori direktan link</a>
+                <a href="${cam.url}" target="_blank" rel="noreferrer" style="display:inline-block;margin-top:8px;padding:5px 10px;background:#b4ff00;color:#002340;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Otvori direktan link</a>
             `;
             showToast(`Greška: Kamera "${cam.name}"${reason ? ' (' + reason + ')' : ''}`, 'error');
         }
