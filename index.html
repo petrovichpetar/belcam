@@ -325,8 +325,22 @@
             transition: background-color 0.35s var(--glide-ease);
         }
 
-        body.video-is-fullscreen #flip-stage,
-        body.video-is-fullscreen #player-view {
+        /* Kada je video u punom ekranu, #top-bar se potpuno uklanja, a #flip-stage se širi od vrha (0px) */
+        body.video-is-fullscreen #top-bar {
+            display: none !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        body.video-is-fullscreen #flip-stage {
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100% !important;
+            height: 100dvh !important;
+            z-index: 3000 !important;
             perspective: none !important;
             -webkit-perspective: none !important;
             transform-style: flat !important;
@@ -335,8 +349,16 @@
             animation: none !important;
             overflow: visible !important;
         }
-        body.video-is-fullscreen #top-bar {
-            z-index: 10 !important;
+
+        body.video-is-fullscreen #player-view {
+            padding: 0 !important;
+            perspective: none !important;
+            -webkit-perspective: none !important;
+            transform-style: flat !important;
+            -webkit-transform-style: flat !important;
+            transform: none !important;
+            animation: none !important;
+            overflow: hidden !important;
         }
 
         #flip-stage.is-animating {
@@ -522,6 +544,7 @@
             animation: iosFlipInLeft var(--flip-duration) var(--flip-ease) forwards;
         }
 
+        /* 3D FLIP ANIMACIJE NA UNUTRAŠNJEM SLOJU VIDEA (NE DIRAJU FIXED OKVIR NA iOS-U) */
         @keyframes cardFlipOutNext {
             0% {
                 transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
@@ -562,21 +585,62 @@
                 opacity: 1;
             }
         }
-        .video-frame.flip-out-next {
+        @keyframes fullscreen3DOut {
+            0% {
+                transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: perspective(1200px) translate3d(0, 0, -64px) rotateY(-90deg);
+                opacity: 0.35;
+            }
+        }
+        @keyframes fullscreen3DIn {
+            0% {
+                transform: perspective(1200px) translate3d(0, 0, -64px) rotateY(90deg);
+                opacity: 0.35;
+            }
+            100% {
+                transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
+                opacity: 1;
+            }
+        }
+
+        .video-stage-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-origin: 50% 50%;
+            -webkit-transform-origin: 50% 50%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .video-stage-inner.flip-out-next {
             will-change: transform, opacity;
             animation: cardFlipOutNext var(--flip-half) var(--flip-ease) forwards;
         }
-        .video-frame.flip-next {
+        .video-stage-inner.flip-next {
             will-change: transform, opacity;
             animation: cardFlipInNext var(--flip-half) var(--flip-ease) forwards;
         }
-        .video-frame.flip-out-prev {
+        .video-stage-inner.flip-out-prev {
             will-change: transform, opacity;
             animation: cardFlipOutPrev var(--flip-half) var(--flip-ease) forwards;
         }
-        .video-frame.flip-prev {
+        .video-stage-inner.flip-prev {
             will-change: transform, opacity;
             animation: cardFlipInPrev var(--flip-half) var(--flip-ease) forwards;
+        }
+        .video-stage-inner.fs-out {
+            will-change: transform, opacity;
+            animation: fullscreen3DOut var(--flip-half) var(--flip-ease) forwards;
+        }
+        .video-stage-inner.fs-fade {
+            will-change: transform, opacity;
+            animation: fullscreen3DIn var(--flip-half) var(--flip-ease) forwards;
         }
 
         @keyframes orientationGlide {
@@ -914,29 +978,31 @@
             background: transparent;
             border: none;
             contain: layout style;
+            overflow: visible !important;
         }
         .belcam-pin {
             position: relative;
             width: 44px;
             height: 44px;
+            overflow: visible;
         }
         .belcam-pin-img {
             width: 100%;
             height: 100%;
             display: block;
         }
-.belcam-pin-status {
-    position: absolute;
-    top: -6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: 1.5px solid #0f172a;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.65);
-    z-index: 2;
-}
+        .belcam-pin-status {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 1.5px solid #0f172a;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+            z-index: 3;
+        }
         .belcam-pin-status.online { background: var(--emerald); }
         .belcam-pin-status.offline { background: #ef4444; }
         .belcam-pin-status.checking { background: #94a3b8; }
@@ -1103,35 +1169,6 @@
             margin-top: 2px;
         }
 
-        @keyframes fullscreen3DOut {
-            0% {
-                transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: perspective(1200px) translate3d(0, 0, -64px) rotateY(-90deg);
-                opacity: 0.35;
-            }
-        }
-        @keyframes fullscreen3DIn {
-            0% {
-                transform: perspective(1200px) translate3d(0, 0, -64px) rotateY(90deg);
-                opacity: 0.35;
-            }
-            100% {
-                transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
-                opacity: 1;
-            }
-        }
-        .video-frame.fs-out {
-            will-change: transform, opacity;
-            animation: fullscreen3DOut var(--flip-half) var(--flip-ease) forwards;
-        }
-        .video-frame.fs-fade {
-            will-change: transform, opacity;
-            animation: fullscreen3DIn var(--flip-half) var(--flip-ease) forwards;
-        }
-
         .video-frame {
             width: 100%;
             max-width: 640px;
@@ -1145,15 +1182,16 @@
             justify-content: center;
             position: relative;
             overflow: hidden;
-            transform-origin: 50% 50%;
-            -webkit-transform-origin: 50% 50%;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
+            perspective: 1200px;
+            -webkit-perspective: 1200px;
         }
 
         .video-frame.is-fullscreen {
             position: fixed !important;
-            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
             width: 100vw !important;
             height: 100% !important;
             height: 100dvh !important;
@@ -1162,12 +1200,14 @@
             aspect-ratio: auto !important;
             border: none !important;
             border-radius: 0 !important;
-            padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left) !important;
-            z-index: 3000 !important;
+            padding: 0 var(--safe-right) 0 var(--safe-left) !important;
+            z-index: 9999 !important;
             background: #000000 !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
+            transform: none !important;
+            animation: none !important;
         }
         .video-frame.is-fullscreen video {
             width: 100% !important;
@@ -1314,7 +1354,7 @@
             position: fixed;
             bottom: calc(20px + var(--safe-bottom));
             right: calc(18px + var(--safe-right));
-            z-index: 3010;
+            z-index: 10010;
             height: 38px;
             padding: 0 14px;
         }
@@ -1761,7 +1801,9 @@
         </div>
 
         <div class="video-frame" id="video-wrapper">
-            <div id="stream-status">Učitavanje strima...</div>
+            <div class="video-stage-inner" id="video-stage-inner">
+                <div id="stream-status">Učitavanje strima...</div>
+            </div>
         </div>
 
         <div class="player-bottom-controls">
@@ -1807,7 +1849,7 @@
                 </div>
                 <div class="info-row">
                     <span class="info-key">Verzija aplikacije:</span>
-                    <span class="info-val" id="info-app-version">1.3.3</span>
+                    <span class="info-val" id="info-app-version">1.3.2</span>
                 </div>
                 <div class="info-row">
                     <span class="info-key">Lista kamera:</span>
@@ -1830,7 +1872,7 @@
         window.history.replaceState({}, '', window.location.pathname);
     }
 
-    const APP_VERSION = "1.3.3";
+    const APP_VERSION = "1.3.2";
     const REMOTE_CONFIG_URL = "./cameras.json";
 
     const DEFAULT_CAMERAS = [
@@ -2512,7 +2554,7 @@
         });
     }
 
-    // --- PRETHODNA / SLEDEĆA KAMERA U PLEJERU (DVOSTRANI 3D FLIP) ---
+    // --- PRETHODNA / SLEDEĆA KAMERA U PLEJERU (DVOSTRANI 3D FLIP NA UNUTRAŠNJEM SLOJU) ---
     function getActivePool() {
         if (previousView === 'fav' && favorites.length > 0) {
             return cameras.filter(c => favorites.includes(c.id));
@@ -2530,20 +2572,20 @@
             : (currentIdx + direction + pool.length) % pool.length;
         const nextCamId = pool[nextIdx].id;
 
-        const wrapper = document.getElementById('video-wrapper');
+        const innerStage = document.getElementById('video-stage-inner');
         const titleWrap = document.getElementById('player-title-wrap');
 
         clearTimeout(stepFlipTimer);
         if (titleWrap) titleWrap.classList.add('title-switching');
 
-        if (wrapper) {
-            triggerFlipAnimation(wrapper, direction > 0 ? 'flip-out-next' : 'flip-out-prev');
+        if (innerStage) {
+            triggerFlipAnimation(innerStage, direction > 0 ? 'flip-out-next' : 'flip-out-prev');
             stepFlipTimer = setTimeout(() => {
                 openCamera(nextCamId, false);
                 if (titleWrap) titleWrap.classList.remove('title-switching');
-                const refreshedWrapper = document.getElementById('video-wrapper');
-                if (refreshedWrapper) {
-                    triggerFlipAnimation(refreshedWrapper, direction > 0 ? 'flip-next' : 'flip-prev');
+                const refreshedInner = document.getElementById('video-stage-inner');
+                if (refreshedInner) {
+                    triggerFlipAnimation(refreshedInner, direction > 0 ? 'flip-next' : 'flip-prev');
                 }
             }, 375);
         } else {
@@ -2552,49 +2594,65 @@
         }
     }
 
-    // --- FULLSCREEN PRIKAZ VIDEA (DVOSTRANI 3D FLIP) ---
-    function triggerVideoFsFade(wrapper) {
-        if (!wrapper) return;
-        triggerFlipAnimation(wrapper, 'fs-fade');
-    }
-
+    // --- FULLSCREEN PRIKAZ VIDEA SA IDENTIČNIM 3D FLIP EFEKTOM (BEZ ODSECANJA NA iOS-U) ---
     function enterVideoFullscreen() {
         const wrapper = document.getElementById('video-wrapper');
+        const innerStage = document.getElementById('video-stage-inner');
+        const stage = document.getElementById('flip-stage');
         if (!wrapper || wrapper.classList.contains('is-fullscreen')) return;
 
         clearTimeout(fsFlipTimer);
-        triggerFlipAnimation(wrapper, 'fs-out');
+        if (stage) stage.classList.remove('is-rotating');
+
+        if (innerStage) {
+            triggerFlipAnimation(innerStage, 'fs-out');
+        }
 
         fsFlipTimer = setTimeout(() => {
             document.body.classList.add('video-is-fullscreen');
             wrapper.classList.add('is-fullscreen');
             if (typeof resetVideoZoom === 'function') resetVideoZoom();
-            triggerVideoFsFade(wrapper);
             updateFullscreenBtnIcon(true);
+
+            const currentInner = document.getElementById('video-stage-inner');
+            if (currentInner) {
+                triggerFlipAnimation(currentInner, 'fs-fade');
+            }
+
             if (wrapper.requestFullscreen) {
                 wrapper.requestFullscreen().catch(() => {});
             } else if (wrapper.webkitRequestFullscreen) {
                 try { wrapper.webkitRequestFullscreen(); } catch (e) {}
             }
+
             if (screen.orientation && screen.orientation.lock) {
                 screen.orientation.lock('landscape').catch(() => {});
             }
+            window.scrollTo(0, 0);
         }, 375);
     }
 
     function exitVideoFullscreen(immediate = false) {
         const wrapper = document.getElementById('video-wrapper');
+        const innerStage = document.getElementById('video-stage-inner');
         clearTimeout(fsFlipTimer);
 
         const applyExit = () => {
             document.body.classList.remove('video-is-fullscreen');
             if (wrapper) {
                 const wasFs = wrapper.classList.contains('is-fullscreen');
-                wrapper.classList.remove('is-fullscreen', 'fs-out');
+                wrapper.classList.remove('is-fullscreen');
                 if (typeof resetVideoZoom === 'function') resetVideoZoom();
-                if (wasFs && !immediate) triggerVideoFsFade(wrapper);
+                const currentInner = document.getElementById('video-stage-inner');
+                if (currentInner) {
+                    currentInner.classList.remove('fs-out');
+                    if (wasFs && !immediate) {
+                        triggerFlipAnimation(currentInner, 'fs-fade');
+                    }
+                }
             }
             updateFullscreenBtnIcon(false);
+
             if (document.fullscreenElement || document.webkitFullscreenElement) {
                 if (document.exitFullscreen) {
                     document.exitFullscreen().catch(() => {});
@@ -2605,10 +2663,13 @@
             if (screen.orientation && screen.orientation.unlock) {
                 try { screen.orientation.unlock(); } catch (e) {}
             }
+            window.scrollTo(0, 0);
         };
 
         if (wrapper && wrapper.classList.contains('is-fullscreen') && !immediate) {
-            triggerFlipAnimation(wrapper, 'fs-out');
+            if (innerStage) {
+                triggerFlipAnimation(innerStage, 'fs-out');
+            }
             fsFlipTimer = setTimeout(applyExit, 375);
         } else {
             applyExit();
@@ -2646,7 +2707,10 @@
                 document.body.classList.remove('video-is-fullscreen');
                 wrapper.classList.remove('is-fullscreen');
                 if (typeof resetVideoZoom === 'function') resetVideoZoom();
-                triggerVideoFsFade(wrapper);
+                const currentInner = document.getElementById('video-stage-inner');
+                if (currentInner) {
+                    triggerFlipAnimation(currentInner, 'fs-fade');
+                }
                 updateFullscreenBtnIcon(false);
                 if (screen.orientation && screen.orientation.unlock) {
                     try { screen.orientation.unlock(); } catch (e) {}
@@ -2783,10 +2847,12 @@
         const wrapper = document.getElementById('video-wrapper');
         const keepFs = wrapper.classList.contains('is-fullscreen');
         wrapper.innerHTML = `
-            <div id="stream-shimmer" class="stream-shimmer"></div>
-            <div id="live-badge" class="live-badge"><span class="live-rec-dot"></span><span>UŽIVO</span></div>
-            <div id="stream-status">Povezivanje sa kamerom...</div>
-            <video id="live-video" autoplay muted playsinline webkit-playsinline referrerpolicy="no-referrer" disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback" oncontextmenu="return false;"></video>
+            <div class="video-stage-inner" id="video-stage-inner">
+                <div id="stream-shimmer" class="stream-shimmer"></div>
+                <div id="live-badge" class="live-badge"><span class="live-rec-dot"></span><span>UŽIVO</span></div>
+                <div id="stream-status">Povezivanje sa kamerom...</div>
+                <video id="live-video" autoplay muted playsinline webkit-playsinline referrerpolicy="no-referrer" disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback" oncontextmenu="return false;"></video>
+            </div>
             <button id="fs-toggle-btn" class="fullscreen-toggle-btn" onclick="toggleVideoFullscreen(event)" title="${keepFs ? 'Izađi iz celog ekrana' : 'Ceo ekran'}" aria-label="Ceo ekran">
                 ${getFullscreenBtnHTML(keepFs)}
             </button>
@@ -2978,7 +3044,7 @@
         }
         const wrapper = document.getElementById('video-wrapper');
         if (wrapper) {
-            wrapper.innerHTML = '';
+            wrapper.innerHTML = '<div class="video-stage-inner" id="video-stage-inner"></div>';
         }
     }
 
