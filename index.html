@@ -313,6 +313,8 @@
             left: 0;
             right: 0;
             bottom: 0;
+            height: calc(100% - var(--header-h) - var(--safe-top));
+            height: calc(100dvh - var(--header-h) - var(--safe-top));
             z-index: 1;
             background: var(--slate-900);
             overflow: hidden;
@@ -325,11 +327,12 @@
             transition: background-color 0.35s var(--glide-ease);
         }
 
-        /* Kada je video u punom ekranu, #top-bar se potpuno uklanja, a #flip-stage se širi od vrha (0px) */
+        /* Kada je video u punom ekranu, #top-bar se potpuno uklanja, a #flip-stage i #player-view zauzimaju 100% ekrana od vrha (0px) */
         body.video-is-fullscreen #top-bar {
             display: none !important;
             visibility: hidden !important;
             pointer-events: none !important;
+            height: 0 !important;
         }
 
         body.video-is-fullscreen #flip-stage {
@@ -347,11 +350,20 @@
             -webkit-transform-style: flat !important;
             transform: none !important;
             animation: none !important;
-            overflow: visible !important;
+            overflow: hidden !important;
         }
 
         body.video-is-fullscreen #player-view {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100% !important;
+            height: 100dvh !important;
             padding: 0 !important;
+            margin: 0 !important;
             perspective: none !important;
             -webkit-perspective: none !important;
             transform-style: flat !important;
@@ -359,6 +371,11 @@
             transform: none !important;
             animation: none !important;
             overflow: hidden !important;
+        }
+
+        body.video-is-fullscreen .player-nav-row,
+        body.video-is-fullscreen .player-bottom-controls {
+            display: none !important;
         }
 
         #flip-stage.is-animating {
@@ -610,6 +627,9 @@
             position: relative;
             width: 100%;
             height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1610,39 +1630,46 @@
             .cam-row {
                 padding: 8px 14px;
             }
-            #player-view {
+            #player-view:not(.is-fs-view) {
                 padding: 6px calc(14px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(14px + var(--safe-left));
-                justify-content: space-between;
+                justify-content: center;
+                gap: 6px;
                 overflow: hidden;
             }
             .player-nav-row {
                 max-width: 100%;
-                margin: 0 0 6px 0;
+                margin: 0;
+                height: 30px;
+                flex: 0 0 30px;
             }
             .step-cam-btn {
                 width: 30px;
                 height: 30px;
             }
             #player-cam-name {
-                font-size: 14.5px;
+                font-size: 14px;
+                line-height: 1.15;
             }
             #player-cam-index {
                 font-size: 10px;
-                margin-top: 0;
+                line-height: 1.1;
+                margin-top: 1px;
             }
             .video-frame:not(.is-fullscreen) {
                 width: 100%;
                 max-width: min(100%, 720px);
-                flex: 1 1 auto;
+                flex: 1 1 0%;
                 min-height: 0;
                 height: auto;
-                max-height: none;
+                max-height: calc(100dvh - var(--header-h) - var(--safe-top) - var(--safe-bottom) - 88px);
                 aspect-ratio: auto;
                 border-width: 2px;
             }
             .player-bottom-controls {
                 max-width: 100%;
-                margin-top: 6px;
+                margin-top: 0;
+                height: 32px;
+                flex: 0 0 32px;
             }
             .refresh-stream-btn {
                 height: 32px;
@@ -1849,7 +1876,7 @@
                 </div>
                 <div class="info-row">
                     <span class="info-key">Verzija aplikacije:</span>
-                    <span class="info-val" id="info-app-version">1.3.2</span>
+                    <span class="info-val" id="info-app-version">1.3.3</span>
                 </div>
                 <div class="info-row">
                     <span class="info-key">Lista kamera:</span>
@@ -1872,7 +1899,7 @@
         window.history.replaceState({}, '', window.location.pathname);
     }
 
-    const APP_VERSION = "1.3.2";
+    const APP_VERSION = "1.3.3";
     const REMOTE_CONFIG_URL = "./cameras.json";
 
     const DEFAULT_CAMERAS = [
@@ -2599,6 +2626,7 @@
         const wrapper = document.getElementById('video-wrapper');
         const innerStage = document.getElementById('video-stage-inner');
         const stage = document.getElementById('flip-stage');
+        const playerView = document.getElementById('player-view');
         if (!wrapper || wrapper.classList.contains('is-fullscreen')) return;
 
         clearTimeout(fsFlipTimer);
@@ -2610,6 +2638,7 @@
 
         fsFlipTimer = setTimeout(() => {
             document.body.classList.add('video-is-fullscreen');
+            if (playerView) playerView.classList.add('is-fs-view');
             wrapper.classList.add('is-fullscreen');
             if (typeof resetVideoZoom === 'function') resetVideoZoom();
             updateFullscreenBtnIcon(true);
@@ -2635,10 +2664,12 @@
     function exitVideoFullscreen(immediate = false) {
         const wrapper = document.getElementById('video-wrapper');
         const innerStage = document.getElementById('video-stage-inner');
+        const playerView = document.getElementById('player-view');
         clearTimeout(fsFlipTimer);
 
         const applyExit = () => {
             document.body.classList.remove('video-is-fullscreen');
+            if (playerView) playerView.classList.remove('is-fs-view');
             if (wrapper) {
                 const wasFs = wrapper.classList.contains('is-fullscreen');
                 wrapper.classList.remove('is-fullscreen');
@@ -2703,8 +2734,10 @@
     document.addEventListener('fullscreenchange', () => {
         if (!document.fullscreenElement) {
             const wrapper = document.getElementById('video-wrapper');
+            const playerView = document.getElementById('player-view');
             if (wrapper && wrapper.classList.contains('is-fullscreen')) {
                 document.body.classList.remove('video-is-fullscreen');
+                if (playerView) playerView.classList.remove('is-fs-view');
                 wrapper.classList.remove('is-fullscreen');
                 if (typeof resetVideoZoom === 'function') resetVideoZoom();
                 const currentInner = document.getElementById('video-stage-inner');
