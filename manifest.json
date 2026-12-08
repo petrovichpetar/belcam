@@ -1,7 +1,7 @@
 {
   "name": "BelCam — Saobraćajne kamere Beograda",
   "short_name": "BelCam",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "description": "Pregled uživo saobraćajnih kamera u Beogradu na listi i mapi",
   "start_url": "./index.html",
   "scope": "./",
