@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <filter id="camShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.22" />
+    </filter>
+    <linearGradient id="hoodGrad" x1="20" y1="26" x2="96" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="24" y1="42" x2="88" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="60%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+    <linearGradient id="bezelGrad" x1="18" y1="38" x2="54" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <radialGradient id="lensGlass" cx="35" cy="58" r="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65" />
+      <stop offset="35%" stop-color="#0284c7" stop-opacity="0.45" />
+      <stop offset="70%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+    <linearGradient id="mountGrad" x1="56" y1="68" x2="112" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#camShadow)">
+    
+    <rect x="98" y="64" width="10" height="36" rx="3" fill="url(#mountGrad)" stroke="#64748b" stroke-width="1.2" />
+    <circle cx="103" cy="70" r="1.5" fill="#475569" />
+    <circle cx="103" cy="94" r="1.5" fill="#475569" />
+
+    
+    <path d="M56 75 H86 C90 75 92 77 92 81 V83 H98 V91 H87 C83 91 81 89 81 85 V83 H56 Z" fill="url(#mountGrad)" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round" />
+
+    
+    <rect x="49" y="71" width="14" height="10" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" />
+    <circle cx="56" cy="76" r="2.2" fill="#475569" />
+
+    
+    <path d="M74 68 C78 78, 86 78, 92 73" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" fill="none" />
+
+    
+    <path d="M26 42 L86 33 C91 32.3 95 36 95 41 V61 C95 65.5 91.5 69.2 87 69.8 L28 76 Z" fill="url(#bodyGrad)" stroke="#94a3b8" stroke-width="1.2" />
+
+    
+    <path d="M16 41 C16 37.5 18.8 34.6 22.3 34.1 L88 25 C93.5 24.3 98 28.5 98 34 V38 L24 46.5 C19.5 47 16 44.5 16 41 Z" fill="url(#hoodGrad)" stroke="#94a3b8" stroke-width="1.2" />
+
+    
+    <rect x="19" y="41" width="34" height="36" rx="8" fill="url(#bezelGrad)" stroke="#1e293b" stroke-width="1.4" />
+
+    
+    <circle cx="35" cy="58" r="12.5" fill="#1e293b" stroke="#64748b" stroke-width="1.8" />
+    <circle cx="35" cy="58" r="9.5" fill="#090d16" stroke="#334155" stroke-width="1" />
+
+    
+    <circle cx="35" cy="58" r="7.5" fill="url(#lensGlass)" />
+    <circle cx="35" cy="58" r="3.2" fill="#020617" />
+    <ellipse cx="32.2" cy="55.2" rx="2.4" ry="1.4" transform="rotate(-30 32.2 55.2)" fill="#ffffff" fill-opacity="0.75" />
+    <circle cx="37.8" cy="60.6" r="1" fill="#38bdf8" fill-opacity="0.65" />
+
+    
+    <circle cx="46.5" cy="70.5" r="2.1" fill="#10b981" />
+    <circle cx="46.5" cy="70.5" r="3.4" fill="#10b981" fill-opacity="0.28" />
+  </g>
+</svg>
