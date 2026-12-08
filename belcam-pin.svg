@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+  <defs>
+    <filter id="pinShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.6" flood-color="#090d16" flood-opacity="0.48" />
+    </filter>
+    
+    <linearGradient id="pinLightBody" x1="16" y1="3" x2="28" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+
+    <linearGradient id="hoodTop" x1="56" y1="54" x2="188" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="35%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="hoodSide" x1="126" y1="68" x2="204" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+    <linearGradient id="hoodInnerRim" x1="46" y1="74" x2="128" y2="162" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="bodyMain" x1="128" y1="92" x2="196" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="55%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    <linearGradient id="frontOuterLip" x1="54" y1="80" x2="128" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    <linearGradient id="frontChamber" x1="62" y1="86" x2="122" y2="158" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="barrelOuter" x1="72" y1="98" x2="112" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64748b" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <radialGradient id="glassReflection" cx="92" cy="122" r="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85" />
+      <stop offset="40%" stop-color="#0284c7" stop-opacity="0.55" />
+      <stop offset="75%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+    <linearGradient id="metalLight" x1="132" y1="146" x2="198" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="55%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="metalDark" x1="134" y1="154" x2="194" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64748b" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <linearGradient id="wallPlate" x1="168" y1="156" x2="202" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <clipPath id="pinClip">
+      <path d="M22 2.8C13.05 2.8 5.8 10.05 5.8 19c0 10.1 13.7 20.5 15.5 21.8a1.2 1.2 0 0 0 1.4 0C24.5 39.5 38.2 29.1 38.2 19c0-8.95-7.25-16.2-16.2-16.2z" />
+    </clipPath>
+  </defs>
+
+  
+  <path d="M22 2C12.611 2 5 9.611 5 19c0 10.6 14.3 21.4 16.2 22.8a1.35 1.35 0 0 0 1.6 0C24.7 40.4 39 29.6 39 19c0-9.389-7.611-17-17-17z" fill="url(#pinLightBody)" stroke="#f59e0b" stroke-width="1.9" filter="url(#pinShadow)" />
+
+  
+  <path d="M22 3.6C13.49 3.6 6.6 10.49 6.6 19c0 9.65 13.1 19.65 14.8 20.9a1.05 1.05 0 0 0 1.2 0C24.3 38.65 37.4 28.65 37.4 19c0-8.51-6.89-15.4-15.4-15.4z" stroke="#cbd5e1" stroke-width="0.65" fill="none" />
+
+  
+  <g clip-path="url(#pinClip)">
+    <g transform="translate(4.36 0.52) scale(0.14)">
+      
+      <path d="M172 157 L194 161 C197.5 161.6 200 164.6 200 168.2 V198 C200 201.5 197 204 193.5 203.4 L172 199.5 Z" fill="#334155" stroke="#0f172a" stroke-width="2.5" />
+      <path d="M169 158.5 C169 155.8 171.4 153.8 174 154.3 L192 157.5 C195.2 158.1 197.5 160.9 197.5 164.1 V196.2 C197.5 199.4 194.7 201.8 191.5 201.2 L173.5 198 C170.9 197.5 169 195.2 169 192.6 Z" fill="url(#wallPlate)" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round" />
+      <circle cx="174.5" cy="160.5" r="2.8" fill="#0f172a" />
+      <circle cx="191.5" cy="163.5" r="2.8" fill="#0f172a" />
+      <circle cx="174.5" cy="192.2" r="2.8" fill="#0f172a" />
+      <circle cx="191.5" cy="195.2" r="2.8" fill="#0f172a" />
+
+      
+      <path d="M185 129 C185 148, 174 159, 174 173" stroke="#020617" stroke-width="5.6" stroke-linecap="round" fill="none" />
+
+      
+      <path d="M155 174 L183 172.5 C185.5 172.4 187.5 174.4 187.5 176.9 V186.5 C187.5 188.9 185.6 190.9 183.2 191 L155 192.5 Z" fill="url(#metalLight)" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round" />
+      <rect x="137" y="175" width="24" height="23" rx="6" fill="url(#metalLight)" stroke="#1e293b" stroke-width="3.2" />
+      <path d="M142 198 H156 V201.5 C156 203.2 153 204.5 149 204.5 C145 204.5 142 203.2 142 201.5 Z" fill="url(#metalDark)" stroke="#1e293b" stroke-width="2.8" />
+      <ellipse cx="149" cy="176" rx="12" ry="3.2" fill="#334155" />
+      <path d="M135 153 L156 149 V168 C156 172.5 152.5 176 148 176 H143 C138.5 176 135 172.5 135 168 Z" fill="url(#metalLight)" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round" />
+      <circle cx="158.5" cy="162" r="6.6" fill="url(#metalDark)" stroke="#0f172a" stroke-width="2.8" />
+      <circle cx="159.5" cy="162" r="3.6" fill="#f1f5f9" />
+      <path d="M126 148 L166 140 L170 144.5 L131 153.5 Z" fill="url(#metalLight)" stroke="#1e293b" stroke-width="2.8" stroke-linejoin="round" />
+
+      
+      <path d="M174 62 L193 65 C201 66.5 206 74 206 83 V114 C206 123 199.5 131 190.5 133 L172 137 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round" />
+      <path d="M124 96 L195 82 V117 C195 126.5 188.5 134.5 179 136.8 L124 149 Z" fill="url(#bodyMain)" stroke="#1e293b" stroke-width="3.4" stroke-linejoin="round" />
+      <path d="M137 104 V146" stroke="#334155" stroke-width="2.8" />
+
+      
+      <path d="M48 92 C48 79 57 71 70 72 L116 76 C127 77 134 86 134 98 V144 C134 156 125 164 113 163 L69 158 C57 156.5 48 147 48 135 Z" fill="url(#hoodInnerRim)" />
+      <path d="M56 96 C56 85.5 64 78.5 74.5 79.5 L112 83 C121.5 84 128.5 91.8 128.5 101.5 V142.5 C128.5 152.5 120.5 159.5 110.5 158.5 L74 154.5 C64 153.4 56 145 56 134.8 Z" fill="url(#frontOuterLip)" stroke="#1e293b" stroke-width="3.6" stroke-linejoin="round" />
+      <path d="M61 98 C61 89.5 67.5 83.8 76 84.6 L109.5 87.8 C117.5 88.6 123.5 95.2 123.5 103.2 V140.2 C123.5 148.5 116.8 154.5 108.5 153.6 L75.5 150 C67.2 149.1 61 142.2 61 133.8 Z" fill="url(#frontChamber)" stroke="#020617" stroke-width="3" />
+
+      <ellipse cx="92" cy="120" rx="23" ry="25" fill="url(#barrelOuter)" stroke="#94a3b8" stroke-width="2.6" />
+      <ellipse cx="91" cy="120" rx="18.5" ry="20.2" fill="#020617" stroke="#64748b" stroke-width="2.4" />
+      <ellipse cx="90.2" cy="120" rx="14.5" ry="16" fill="#090d16" stroke="#38bdf8" stroke-width="1.6" />
+      <ellipse cx="89.8" cy="120" rx="11.5" ry="12.8" fill="url(#glassReflection)" />
+      <ellipse cx="89.5" cy="120" rx="5.5" ry="6.2" fill="#020617" />
+
+      
+      <path d="M81 111.5 C84.5 108.8 90 108.8 93.5 111" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+      <ellipse cx="84.5" cy="115.5" rx="3" ry="1.9" transform="rotate(-28 84.5 115.5)" fill="#ffffff" opacity="0.9" />
+      <circle cx="94" cy="124.5" r="2.2" fill="#38bdf8" />
+
+      
+      <path d="M44 92 C43 76 54 66 71 65 L146 57 C153 56.2 160 56.8 167 58.2 L195 64 C203 65.8 208 72.5 208 81 V93 L134 108 C134 91 124 80 109 78.5 L71 75 C57 73.8 49 81 49 95 C49 102 51 108 55 113 L51 115 C46 109 44 101 44 92 Z" fill="url(#hoodTop)" stroke="#1e293b" stroke-width="3.6" stroke-linejoin="round" />
+      <path d="M134 99 L208 84 V94.5 L134 110 Z" fill="url(#hoodSide)" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>
